@@ -1,0 +1,34 @@
+# ── Secrets — NEVER commit the Firebase service-account key ──────────────────
+# Keep the key OUTSIDE this repo entirely; these patterns are a second line of defence.
+*serviceAccount*.json
+*service-account*.json
+*firebase*adminsdk*.json
+*-key.json
+key.json
+.env
+
+# ── Python ───────────────────────────────────────────────────────────────────
+__pycache__/
+*.pyc
+.venv/
+
+# ── Large external dataset (download separately) ─────────────────────────────
+data/raw/
+
+# ── Real user biometric data — privacy (session_01.csv is the kept test fixture) ─
+data/real/firebase_*.csv
+data/real/local_*.csv
+
+# ── Local (WiFi) mode runtime DB ─────────────────────────────────────────────
+*.sqlite
+
+# ── Regenerated outputs / cruft (not source) ─────────────────────────────────
+data/processed/*_OLD.npz
+results/check.csv
+results/my_run.csv
+results/real_inference_results.csv
+
+# ── Raw dataset archive + all real sessions + derived features (not redistributable) ──
+data/WESAD.zip
+data/real/
+data/processed/*.npz
