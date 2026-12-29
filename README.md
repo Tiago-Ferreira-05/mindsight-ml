@@ -14,6 +14,22 @@ prototype, not a medical device.
 MindSight was a course project (PIC, team 11) at Instituto Superior Técnico by António Primitivo,
 Fabian Rodrigues, Manuel Pereira, Ricardo Rocha, Tomás Esteves and Tiago Ferreira.
 
+## The whole project
+
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="docs/architecture_dark.png">
+  <img src="docs/architecture_light.png" alt="The wristband sends heart rate and skin conductance to the phone app over Bluetooth. The app sends one minute of readings over Wi-Fi to the server in this repository, which computes 14 features, runs a Random Forest and an SVM, and returns a stress probability and a signal quality.">
+</picture>
+
+An ESP32 in the wristband reads heart rate from a MAX30102 optical sensor and skin conductance
+from a Grove GSR sensor. The phone app collects the readings and sends them to a computer on the
+same network, one minute at a time. The server there scores each minute with both models and
+returns the weighted average.
+
+The band also has a motion sensor. It is used in preprocessing, to separate changes in the signals
+from ordinary movement, so motion is not an input to the models. That step, the firmware and the
+app are not in this repository.
+
 ## Results
 
 WESAD has wrist recordings of 15 people at rest, watching funny clips, and doing a stressful task.
@@ -114,7 +130,7 @@ python tools/inspect_eda_real.py data/sample/synthetic_session.csv --save eda.pn
 
 ### Train the models again
 
-Download WESAD (link below) and put the participant folders in `data/raw/WESAD/`.
+Download WESAD (link below, or a copy on Kaggle) and put the participant folders in `data/raw/WESAD/`.
 
 ```bash
 python -m mindsight.training.preprocess_wesad data/raw/WESAD   # build the feature table
@@ -130,8 +146,8 @@ conductance features matter.
 ## Data and terms of use
 
 The models are trained on [WESAD](https://ubi29.informatik.uni-siegen.de/usi/data_wesad.html),
-which may be used for scientific, non-commercial purposes with credit to its authors. The dataset
-is not included here.
+which may be used for scientific, non-commercial purposes with credit to its authors. We used a
+copy hosted on Kaggle. The dataset is not included here.
 
 > P. Schmidt, A. Reiss, R. Duerichen, C. Marberger and K. Van Laerhoven. "Introducing WESAD, a
 > Multimodal Dataset for Wearable Stress and Affect Detection." ICMI 2018.
