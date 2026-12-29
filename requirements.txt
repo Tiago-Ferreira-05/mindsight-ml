@@ -1,0 +1,16 @@
+numpy==1.26.4
+pandas==2.2.2
+scipy==1.13.1
+scikit-learn==1.5.1
+neurokit2==0.2.9
+joblib==1.4.2
+matplotlib==3.9.1
+seaborn==0.13.2
+tqdm==4.66.4
+
+# Live service (mindsight/service) — only needed to run the Firebase loop
+firebase-admin>=6.5
+
+# Local (WiFi) mode (mindsight/service/local_server) — only needed for the no-cloud path
+fastapi>=0.110
+uvicorn>=0.29
