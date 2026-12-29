@@ -12,8 +12,7 @@ one used in WESAD, and the model has no personal baseline to compare against yet
 prototype, not a medical device.
 
 MindSight was a course project (PIC, team 11) at Instituto Superior Técnico by António Primitivo,
-Fabian Rodrigues, Manuel Pereira, Ricardo Rocha, Tomás Esteves and Tiago Ferreira. The project
-website is in [mindsight-site](https://github.com/Tiago-Ferreira-05/mindsight-site).
+Fabian Rodrigues, Manuel Pereira, Ricardo Rocha, Tomás Esteves and Tiago Ferreira.
 
 ## Results
 
